@@ -1,0 +1,9 @@
+<app-boton variante="cuaderno" compacto (presionado)="abierto.set(!abierto())">Mis ramos</app-boton>
+@if (abierto()) {
+  <div class="opciones">
+    <app-boton variante="cuaderno" compacto (presionado)="alDescargar()">Descargar mis ramos</app-boton>
+    <app-boton variante="cuaderno" compacto (presionado)="alCargar()">Cargar ramos</app-boton>
+  </div>
+}
+<!-- accept: la ventana de archivos muestra solo los .json. -->
+<input #selector type="file" accept=".json,application/json" hidden (change)="alElegir($event)" />

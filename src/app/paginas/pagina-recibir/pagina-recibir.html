@@ -1,0 +1,10 @@
+@if (ramo(); as ramo) {
+  <app-visor-ramo recibido [ramo]="ramo" [guardando]="guardando()" (aceptar)="guardar()" (cerrar)="irAlCarrito()" />
+} @else {
+  <div class="danado" role="alert">
+    <h1>Este enlace no trae un ramo</h1>
+    <p>Puede que se haya cortado al copiarlo. Pídele a quien te lo mandó que lo comparta otra vez.</p>
+    <app-boton variante="azul" (presionado)="irAlCarrito()">Ir al carrito</app-boton>
+  </div>
+}
+<app-aviso [mensaje]="aviso()" />

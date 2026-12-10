@@ -1,0 +1,21 @@
+/* menu-ramos.scss — botón discreto de cuaderno; las opciones se despliegan debajo, alineadas a la derecha. */
+:host {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.opciones {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+app-boton {
+  white-space: nowrap;
+}
