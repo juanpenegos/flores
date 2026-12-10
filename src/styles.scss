@@ -1,0 +1,43 @@
+/*
+ * styles.scss
+ * -----------
+ * Estilos globales: los que valen para toda la página y no para un solo
+ * componente. Importa los tokens (colores y fuentes) y deja el "lienzo" base:
+ * fondo amarillo, letra Figtree y sin márgenes del navegador.
+ * Cada componente tiene su propio .scss para lo demás.
+ */
+@use 'styles/tokens';
+
+/* Que el ancho y el alto incluyan el borde y el relleno: así las medidas no sorprenden. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  background: var(--pared);
+  color: var(--tinta);
+  font: 16px/1.55 var(--fuente-texto);
+  /* La sala ocupa toda la pantalla y se mueve con la cámara, no con la barra de desplazamiento. */
+  overflow: hidden;
+  height: 100svh;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+}
+
+/* Contorno visible cuando se navega con el teclado (accesibilidad). */
+:focus-visible {
+  outline: 3px solid var(--rojo);
+  outline-offset: 2px;
+}

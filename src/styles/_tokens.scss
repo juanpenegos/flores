@@ -1,0 +1,44 @@
+/*
+ * _tokens.scss
+ * ------------
+ * Aquí viven los colores, fuentes y medidas que se repiten en toda la página.
+ * Se guardan como "variables CSS" (las que empiezan con --) para que cualquier
+ * componente las use con var(--nombre). Así, si mañana queremos otro azul,
+ * se cambia en un solo lugar y no en veinte archivos.
+ * Los valores salen del prototipo (referencia/index.html).
+ */
+:root {
+  color-scheme: light;
+
+  /* --- Colores principales --- */
+  --azul: #2350a8;          /* botones principales y selección */
+  --azul-oscuro: #1b3f87;   /* azul al pasar el mouse */
+  --azul-texto: #23406f;    /* texto azul sobre fondo de cuaderno */
+  --pared: #efb52b;         /* amarillo de la pared */
+  --tinta: #2a1d10;         /* color del texto normal */
+  --tinta-suave: #4f3a1c;   /* texto secundario */
+  --rojo: #d41c1f;          /* contorno de foco (accesibilidad) */
+  --rojo-peligro: #a3203b;  /* botones de borrar y errores */
+  --papel: #f6e6e2;         /* tarjeta del visor de ramos */
+  --vino: #2d1a24;          /* texto sobre el papel */
+  --blanco-vidrio: rgba(255, 255, 255, 0.4); /* burbujas translúcidas */
+
+  /* --- Fuentes (se cargan desde Google Fonts en index.html) --- */
+  --fuente-titulo: Gloock, Georgia, serif;
+  --fuente-texto: Figtree, system-ui, sans-serif;
+  --fuente-mano: Caveat, cursive;
+
+  /* --- Fondos con imagen que se repiten --- */
+  /* Papel de cuaderno con una capa crema encima para que el texto se lea bien. */
+  --fondo-cuaderno: linear-gradient(rgba(255, 251, 234, 0.45), rgba(255, 251, 234, 0.45)),
+    url('img/cuaderno.webp') 0 0 / 380px auto;
+  /* Azulejo azul oscurecido un poco para que el texto blanco tenga contraste. */
+  --fondo-azulejo: linear-gradient(rgba(16, 32, 80, 0.45), rgba(16, 32, 80, 0.45)),
+    url('img/piso.webp') 0 0 / 44.8px 44px;
+
+  /* --- Medidas --- */
+  --radio-pildora: 999px;   /* bordes totalmente redondos */
+  --radio-burbuja: 30px;
+  --sombra-burbuja: 0 8px 24px rgba(0, 0, 0, 0.18);
+  --margen-lateral: max(4vw, 16px);
+}
