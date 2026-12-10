@@ -1,0 +1,8 @@
+@if (!acercada()) {
+  <p class="ayuda">
+    <!-- Dos textos: el CSS muestra uno u otro según si el aparato tiene mouse o es táctil. -->
+    <span class="con-mouse">Acércate con la rueda del mouse y arrastra para moverte</span>
+    <span class="tactil">Pellizca para acercarte y arrastra para moverte</span>
+  </p>
+}
+<app-boton variante="cuaderno" (presionado)="armarRamo.emit()">Armar un ramo</app-boton>

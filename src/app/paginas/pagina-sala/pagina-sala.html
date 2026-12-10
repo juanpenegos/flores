@@ -1,0 +1,30 @@
+<app-plantilla-sala [acercada]="camara.acercada()">
+  <app-escena-sala escena [ramos]="estanteria.ramos()" [idNuevo]="idNuevo()" (verRamo)="verRamo($event)" (nuevoRamo)="armarRamo()" />
+
+  <app-mariposas vuelo [carritos]="carritos()" />
+
+  <header encabezado>
+    <h1>Lirios y flores para mi delirio</h1>
+    <p class="entrada">Arma un ramo, guarda un enlace en cada flor y déjalo en la estantería.</p>
+  </header>
+
+  <app-menu-ramos menu (descargar)="descargarTodos()" (cargar)="cargarArchivo($event)" />
+
+  <app-contador contador [ramos]="estanteria.ramos()" [cargando]="estanteria.cargando()" />
+
+  <app-barra-controles controles [acercada]="camara.acercada()" (armarRamo)="armarRamo()" />
+
+  @if (ramoVisto(); as ramo) {
+    <app-visor-ramo
+      [ramo]="ramo"
+      [enlaceLargo]="enlaceLargo()"
+      (cerrar)="cerrarVisor()"
+      (editar)="editarRamo()"
+      (borrar)="borrarRamo()"
+      (compartir)="compartirRamo(ramo)"
+      (descargarArchivo)="descargarRamo(ramo)"
+    />
+  }
+
+  <app-aviso [mensaje]="aviso()" />
+</app-plantilla-sala>

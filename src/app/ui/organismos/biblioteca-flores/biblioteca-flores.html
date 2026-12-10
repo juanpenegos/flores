@@ -1,0 +1,34 @@
+<svg width="0" height="0" aria-hidden="true">
+  <defs>
+    <!--
+      Filtro "pintura": hace que los tallos, las hojas y la cinta parezcan
+      pintados a mano con acuarela.
+        1. feTurbulence crea un ruido suave (como nubes).
+        2. feDisplacementMap usa ese ruido para mover un poquito los bordes: quedan temblorosos.
+        3. Otro ruido más fino se usa como "grano" del papel encima.
+    -->
+    <filter id="pintura" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="ondas" />
+      <feDisplacementMap in="SourceGraphic" in2="ondas" scale="5" xChannelSelector="R" yChannelSelector="G" result="movido" />
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="9" result="grano" />
+      <feColorMatrix in="grano" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .75 0 0 -.42" result="granoAlfa" />
+      <feComposite in="granoAlfa" in2="movido" operator="in" result="granoDentro" />
+      <feMerge>
+        <feMergeNode in="movido" />
+        <feMergeNode in="granoDentro" />
+      </feMerge>
+    </filter>
+
+    @for (img of imagenes; track img.id) {
+      <image
+        [attr.id]="img.id"
+        [attr.href]="img.ruta"
+        [attr.x]="img.x"
+        [attr.y]="img.y"
+        [attr.width]="img.ancho"
+        [attr.height]="img.alto"
+        preserveAspectRatio="xMidYMid meet"
+      />
+    }
+  </defs>
+</svg>

@@ -1,0 +1,28 @@
+/*
+ * farol.scss
+ * La luz titila: su opacidad baja y sube un poquito, de forma irregular,
+ * como una llama o un bombillo viejo.
+ * A propósito NO hay regla de "reducir movimiento": Alejo la tiene activada
+ * en su sistema y quiere ver el farol titilar.
+ */
+.luz {
+  pointer-events: none; /* la luz no debe tapar los clics */
+  mix-blend-mode: screen; /* "screen" aclara lo que hay debajo, como una luz de verdad */
+  animation: titila 3.2s ease-in-out infinite;
+}
+
+@keyframes titila {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0.82;
+  }
+  52% {
+    opacity: 0.93;
+  }
+  60% {
+    opacity: 0.78;
+  }
+}

@@ -1,0 +1,12 @@
+<!-- Un <button> de verdad: así funciona solo con teclado y con lectores de pantalla. -->
+<button
+  #boton
+  type="button"
+  [class]="'boton ' + variante()"
+  [class.compacto]="compacto()"
+  [disabled]="deshabilitado()"
+  [attr.aria-label]="etiqueta()"
+  (click)="presionado.emit()"
+>
+  <ng-content />
+</button>

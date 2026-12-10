@@ -1,0 +1,82 @@
+/* boton.scss — estilos del átomo botón (copiados de .btn del prototipo). */
+
+:host {
+  display: inline-flex;
+}
+
+.boton {
+  min-height: 44px; /* 44 px: tamaño mínimo cómodo para el dedo en el celular */
+  padding: 10px 18px;
+  border-radius: var(--radio-pildora);
+  border: 1.5px solid currentColor;
+  background: transparent;
+  font-weight: 600;
+  transition:
+    filter 0.15s,
+    box-shadow 0.15s,
+    transform 0.1s;
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+}
+
+/* Versión compacta (copiada de .tbar .btn del prototipo). */
+.compacto {
+  min-height: 40px;
+  padding: 8px 14px;
+}
+
+/* Papel de cuaderno con letra azul. */
+.cuaderno {
+  background: var(--fondo-cuaderno);
+  border-color: transparent;
+  color: var(--azul-texto);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+
+  &:hover:not(:disabled) {
+    filter: brightness(1.04);
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* Acción principal. */
+.azul {
+  background: var(--azul);
+  border-color: var(--azul);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(35, 80, 168, 0.28);
+
+  &:hover:not(:disabled) {
+    background: var(--azul-oscuro);
+  }
+}
+
+.peligro {
+  color: var(--rojo-peligro);
+}
+
+/* Apagados: el de cuaderno conserva su papel con letra gris, y el azul se aclara (como el prototipo). */
+.cuaderno:disabled {
+  opacity: 1;
+  color: #9a8f86;
+}
+
+.azul:disabled {
+  opacity: 1;
+  background: #8fa3cf;
+  border-color: #8fa3cf;
+  color: #f2f5fc;
+  box-shadow: none;
+}
+
+/* Para fondos oscuros, como el del visor. */
+.oscuro {
+  background: rgba(22, 9, 16, 0.7);
+  color: #fff;
+}

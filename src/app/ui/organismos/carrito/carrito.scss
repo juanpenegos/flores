@@ -1,0 +1,63 @@
+/*
+ * carrito.scss
+ * Efectos de los ramos en el carrito (copiados de .bq, .lift y .tagx del prototipo).
+ * :host-context(.acercada) = "si algún elemento de más arriba tiene la clase
+ * acercada", o sea, si la cámara está cerca. Desde lejos, el clic acerca la
+ * cámara en vez de abrir el ramo, así que no se levanta ni se pone la manito.
+ */
+
+.ramo:focus,
+.nuevo:focus {
+  outline: none;
+}
+
+/* El ramo se levanta y se ladea un poquito, como si lo fueran a sacar. */
+.levanta {
+  transition: transform 0.3s;
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+
+:host-context(.acercada) .ramo:hover .levanta,
+.ramo:focus .levanta {
+  transform: translateY(-14px) rotate(-1.5deg);
+}
+
+:host-context(.acercada) .ramo,
+:host-context(.acercada) .nuevo {
+  cursor: pointer;
+}
+
+/* El ramo recién guardado cae desde arriba hasta su puesto. */
+.llega .levanta {
+  animation: llega 1.4s ease-out;
+}
+
+@keyframes llega {
+  from {
+    transform: translateY(-120px);
+    opacity: 0;
+  }
+}
+
+/* Etiqueta con el nombre: escondida hasta pasar el mouse o enfocar con el teclado. */
+.etiqueta {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.ramo:hover .etiqueta,
+.ramo:focus .etiqueta {
+  opacity: 1;
+}
+
+text {
+  font: 700 16px var(--fuente-mano);
+  fill: #3a2a26;
+}
+
+/* Contorno de foco del teclado sobre el "+". */
+.nuevo:focus-visible circle {
+  stroke: var(--rojo);
+  stroke-width: 4;
+}

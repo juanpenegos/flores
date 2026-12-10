@@ -1,0 +1,22 @@
+/* burbuja.scss — vidrio esmerilado (copiado de .stat del prototipo). */
+
+:host {
+  display: block;
+  padding: 12px 18px;
+  border-radius: var(--radio-burbuja);
+  background: var(--blanco-vidrio);
+  /* backdrop-filter desenfoca lo que está DETRÁS de la burbuja. */
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: var(--sombra-burbuja);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+@media (max-width: 720px) {
+  :host {
+    padding: 9px 14px;
+    font-size: 13px;
+  }
+}

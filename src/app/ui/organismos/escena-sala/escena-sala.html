@@ -1,0 +1,137 @@
+<svg
+  #lienzo
+  class="lienzo"
+  [class.acercada]="camara.acercada()"
+  [attr.viewBox]="camara.viewBox()"
+  role="img"
+  aria-label="Una calle con pared amarilla, piso de azulejos azules y un carrito de flores verde donde se exponen los ramos"
+  (wheel)="alGirarRueda($event)"
+  (pointerdown)="alPresionar($event)"
+  (pointermove)="alMover($event)"
+  (pointerup)="alSoltar($event)"
+  (pointercancel)="alSoltar($event)"
+  (click)="alHacerClic($event)"
+  (keydown)="alPresionarTecla($event)"
+>
+  <defs>
+    <!-- Desenfoque para las sombras de los objetos en el piso. -->
+    <filter id="suave" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="9" />
+    </filter>
+    <!-- Luz del farol: un círculo que va de amarillo claro a transparente. -->
+    <radialGradient id="luzHalo">
+      <stop offset="0" stop-color="#fff6c8" stop-opacity=".95" />
+      <stop offset=".18" stop-color="#ffe38a" stop-opacity=".6" />
+      <stop offset=".5" stop-color="#ffcf5a" stop-opacity=".24" />
+      <stop offset="1" stop-color="#ffc040" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="luzVidrio">
+      <stop offset="0" stop-color="#fffdf0" />
+      <stop offset=".6" stop-color="#ffe9a0" stop-opacity=".9" />
+      <stop offset="1" stop-color="#ffd970" stop-opacity=".25" />
+    </radialGradient>
+
+    <!-- Los "pattern" son como baldosas: una imagen que se repite para llenar un rectángulo. -->
+    <pattern id="pared" patternUnits="userSpaceOnUse" [attr.width]="anchoPared" height="1040"
+      [attr.patternTransform]="'translate(-300 ' + (yPiso - 1040) + ')'">
+      <image href="img/pared.webp" [attr.width]="anchoPared" height="1040" preserveAspectRatio="none" />
+    </pattern>
+    <!-- Arriba la foto de la pared se funde con el amarillo liso. -->
+    <linearGradient id="paredArriba" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#efb52b" />
+      <stop offset="1" stop-color="#efb52b" stop-opacity="0" />
+    </linearGradient>
+    <!-- El piso se aplasta (scale .62 .3) para que los azulejos se vean en perspectiva. -->
+    <pattern id="piso" patternUnits="userSpaceOnUse" width="224" height="220"
+      [attr.patternTransform]="'translate(0 ' + yPiso + ') scale(.62 .3)'">
+      <image href="img/piso.webp" width="224" height="220" />
+    </pattern>
+    <linearGradient id="pisoSombra" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e140c" stop-opacity=".5" />
+      <stop offset=".35" stop-color="#1e140c" stop-opacity=".12" />
+      <stop offset="1" stop-color="#fff" stop-opacity=".08" />
+    </linearGradient>
+    <pattern id="anden" patternUnits="userSpaceOnUse" width="1800" height="318"
+      [attr.patternTransform]="'translate(0 ' + yAnden + ')'">
+      <image href="img/anden.webp" width="1800" height="318" />
+    </pattern>
+    <pattern id="empedrado" patternUnits="userSpaceOnUse" width="1800" height="218"
+      [attr.patternTransform]="'translate(0 ' + (yAnden + 300) + ')'">
+      <image href="img/empedrado.webp" width="1800" height="218" />
+    </pattern>
+    <linearGradient id="andenSombra" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000" stop-opacity=".35" />
+      <stop offset="1" stop-color="#000" stop-opacity="0" />
+    </linearGradient>
+    <!-- Máscara con la silueta del mural, para pintarle encima la textura de la pared. -->
+    <mask id="mascaraMural" maskUnits="userSpaceOnUse">
+      <image class="silueta" href="img/mural.webp" [attr.x]="mural.x" [attr.y]="mural.y"
+        [attr.width]="mural.ancho" [attr.height]="mural.alto" />
+    </mask>
+  </defs>
+
+  <!-- ===== Pared ===== -->
+  <rect [attr.x]="fondoX" y="-4000" [attr.width]="fondoAncho()" [attr.height]="4000 + yPiso" fill="#efb52b" />
+  <rect [attr.x]="fondoX" [attr.y]="yPiso - 1040" [attr.width]="fondoAncho()" height="1040" fill="url(#pared)" />
+  <rect [attr.x]="fondoX" [attr.y]="yPiso - 1060" [attr.width]="fondoAncho()" height="220" fill="url(#paredArriba)" />
+
+  <!-- ===== Piso de azulejos ===== -->
+  <rect [attr.x]="fondoX" [attr.y]="yPiso" [attr.width]="fondoAncho()" height="4000" fill="url(#piso)" />
+  <rect [attr.x]="fondoX" [attr.y]="yPiso" [attr.width]="fondoAncho()" height="260" fill="url(#pisoSombra)" />
+  <rect [attr.x]="fondoX" [attr.y]="yPiso + 260" [attr.width]="fondoAncho()" height="3800" fill="#fff" opacity=".06" />
+  <!-- Guardaescoba: la rayita clara y su sombra donde la pared toca el piso. -->
+  <rect [attr.x]="fondoX" [attr.y]="yPiso - 3" [attr.width]="fondoAncho()" height="5" fill="#d9d2c6" />
+  <rect [attr.x]="fondoX" [attr.y]="yPiso + 2" [attr.width]="fondoAncho()" height="2" fill="rgba(0,0,0,.25)" />
+
+  <!-- ===== Andén y calle ===== -->
+  <!-- Sombra que el bordillo proyecta hacia arriba (se voltea con scale(1 -1)). -->
+  <rect [attr.x]="fondoX" [attr.y]="yAnden - 10" [attr.width]="fondoAncho()" height="12" fill="url(#andenSombra)"
+    [attr.transform]="'scale(1 -1) translate(0 ' + (-2 * yAnden + 8) + ')'" />
+  <rect [attr.x]="fondoX" [attr.y]="yAnden" [attr.width]="fondoAncho()" height="318" fill="url(#anden)" />
+  <rect [attr.x]="fondoX" [attr.y]="yAnden + 300" [attr.width]="fondoAncho()" height="4000" fill="url(#empedrado)" />
+  <rect [attr.x]="fondoX" [attr.y]="yAnden + 40" [attr.width]="fondoAncho()" height="60" fill="url(#andenSombra)" />
+
+  <!-- ===== Esquina de azulejos (al final, volteada) ===== -->
+  <image href="img/esquina.webp" [attr.x]="esquinaX()" y="60" width="319" height="780" preserveAspectRatio="none"
+    [attr.transform]="esquinaVolteo()" />
+
+  <!-- ===== Mural de El beso, con la textura de la pared encima para que parezca pintado en ella ===== -->
+  <g>
+    <image href="img/mural.webp" [attr.x]="mural.x" [attr.y]="mural.y" [attr.width]="mural.ancho"
+      [attr.height]="mural.alto" opacity=".92" />
+    <rect class="textura-mural" [attr.x]="mural.x" [attr.y]="mural.y" [attr.width]="mural.ancho"
+      [attr.height]="mural.alto" fill="url(#pared)" mask="url(#mascaraMural)" opacity=".35" />
+  </g>
+
+  <!-- ===== Cipreses ===== -->
+  @for (c of cipreses(); track $index) {
+    <ellipse [attr.cx]="c.centroX" [attr.cy]="yPieCipres - 6" [attr.rx]="c.ancho / 2" ry="13" fill="rgba(0,0,0,.3)"
+      filter="url(#suave)" />
+    <image [attr.href]="c.imagen" [attr.x]="c.centroX - c.ancho / 2" [attr.y]="yPieCipres - c.alto"
+      [attr.width]="c.ancho" [attr.height]="c.alto" />
+  }
+
+  <!-- ===== Faroles (detrás de los carritos) ===== -->
+  @for (u of indicesCarritos(); track u) {
+    <g appFarol [indice]="u"></g>
+  }
+
+  <!-- ===== Carritos ===== -->
+  @for (u of indicesCarritos(); track u) {
+    <g appCarrito [indice]="u" [ramos]="ramos()" [idNuevo]="idNuevo()"></g>
+  }
+
+  <!-- ===== Hidrante ===== -->
+  <ellipse [attr.cx]="hidrante.centroX" [attr.cy]="hidrante.pie - 5" [attr.rx]="hidrante.ancho * 0.55" ry="11"
+    fill="rgba(0,0,0,.3)" filter="url(#suave)" />
+  <image href="img/hidrante.webp" [attr.x]="hidrante.centroX - hidrante.ancho / 2" [attr.y]="hidrante.pie - hidrante.alto"
+    [attr.width]="hidrante.ancho" [attr.height]="hidrante.alto" />
+
+  <!-- ===== Mesa con sillas ===== -->
+  <ellipse [attr.cx]="mesa().x + mesa().ancho / 2" [attr.cy]="mesa().pie - 4" [attr.rx]="mesa().ancho * 0.47" ry="16"
+    fill="rgba(0,0,0,.28)" filter="url(#suave)" />
+  <image href="img/mesa.webp" [attr.x]="mesa().x" [attr.y]="mesa().pie - mesa().alto" [attr.width]="mesa().ancho"
+    [attr.height]="mesa().alto" />
+  <!-- Los perritos van al final para quedar delante de todo. -->
+  <g appPerros [carritos]="carritos()"></g>
+</svg>

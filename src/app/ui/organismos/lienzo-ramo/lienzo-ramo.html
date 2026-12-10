@@ -1,0 +1,77 @@
+@let d = dibujo();
+
+<!-- 1. Hojas y tallos, con el filtro de acuarela. -->
+<svg:g filter="url(#pintura)">
+  @for (h of d.hojas; track $index) {
+    <svg:g [attr.transform]="h.transformacion">
+      <svg:path d="M0 0C9 -10 9 -28 0 -42C-9 -28 -9 -10 0 0Z" [attr.fill]="h.color" />
+      <svg:path d="M0 -2V-38" stroke="#83a35c" stroke-width="1" opacity=".7" />
+    </svg:g>
+  }
+  <svg:g fill="none" stroke="#557238" stroke-linecap="round" [attr.stroke-width]="d.grosorTallo">
+    @for (t of d.tallos; track $index) {
+      <svg:path [attr.d]="t" />
+    }
+  </svg:g>
+</svg:g>
+
+<!-- 2. Parte de atrás del cono de papel. -->
+@if (d.envoltura.forma === 'cono') {
+  <svg:image [attr.href]="d.envoltura.imagen" [attr.x]="d.envoltura.x" [attr.y]="d.envoltura.y"
+    [attr.width]="d.envoltura.ancho" [attr.height]="d.envoltura.alto" preserveAspectRatio="none" />
+}
+
+<!-- 3. Flores. Las que tienen enlace (en el visor) son <a> que abren en otra pestaña. -->
+@for (f of d.flores; track f.indice) {
+  @if (f.enlace) {
+    <svg:a [attr.href]="f.enlace" target="_blank" rel="noopener noreferrer">
+      <svg:title>{{ f.titulo }}</svg:title>
+      <svg:g class="flor" [attr.data-indice]="f.indice" [attr.transform]="f.transformacion">
+        <svg:g class="late" [style.animation-delay]="f.retraso"><svg:use [attr.href]="f.imagen" /></svg:g>
+      </svg:g>
+    </svg:a>
+  } @else {
+    <svg:g class="flor" [attr.data-indice]="f.indice" [attr.transform]="f.transformacion">
+      <svg:use [attr.href]="f.imagen" />
+    </svg:g>
+  }
+}
+
+<!-- 4. Parte de adelante: el cono recortado o el jarrón. -->
+@if (d.envoltura.forma === 'cono') {
+  <svg:clipPath [attr.id]="idRecorte">
+    <svg:rect x="0" [attr.y]="d.envoltura.recorteY" width="400" height="600" />
+  </svg:clipPath>
+  <svg:image [attr.href]="d.envoltura.imagen" [attr.x]="d.envoltura.x" [attr.y]="d.envoltura.y"
+    [attr.width]="d.envoltura.ancho" [attr.height]="d.envoltura.alto" preserveAspectRatio="none"
+    [attr.clip-path]="'url(#' + idRecorte + ')'" />
+} @else if (d.envoltura.forma === 'jarron') {
+  <svg:image [attr.href]="d.envoltura.imagen" [attr.x]="d.envoltura.x" [attr.y]="d.envoltura.y"
+    [attr.width]="d.envoltura.ancho" [attr.height]="d.envoltura.alto" />
+}
+
+<!-- 5. Cinta y moño (los jarrones no llevan). -->
+@if (d.envoltura.forma !== 'jarron') {
+  <svg:g filter="url(#pintura)">
+    @if (d.envoltura.forma === 'cono') {
+      <svg:path [attr.d]="d.envoltura.banda" [attr.fill]="d.colorCinta" stroke="rgba(0,0,0,.25)" />
+    } @else {
+      <svg:rect [attr.x]="d.centroX - 15" [attr.y]="d.baseY - 2" width="30" height="12" rx="3" [attr.fill]="d.colorCinta"
+        stroke="rgba(0,0,0,.25)" />
+    }
+    <!-- El moño: dos lazos, dos puntas que cuelgan y el nudo del centro. -->
+    <svg:g [attr.transform]="d.envoltura.lazo" [attr.fill]="d.colorCinta" stroke="rgba(0,0,0,.28)" stroke-width="1">
+      <svg:path d="M0 0C-10 -16 -34 -18 -32 -4C-30 8 -12 6 0 0Z" />
+      <svg:path d="M0 0C10 -16 34 -18 32 -4C30 8 12 6 0 0Z" />
+      <svg:path d="M-2 2C-8 18 -14 34 -22 46L-14 44L-10 50C-4 34 0 18 2 4Z" />
+      <svg:path d="M2 2C8 18 16 32 26 42L18 42L16 49C8 34 2 18 -2 4Z" />
+      <svg:circle r="5.5" />
+    </svg:g>
+  </svg:g>
+}
+
+<!-- 6. Círculo punteado de la flor elegida en el taller. -->
+@if (d.anillo; as a) {
+  <svg:circle [attr.cx]="a.x" [attr.cy]="a.y" [attr.r]="a.radio" fill="none" stroke="#d97f12" stroke-width="2.5"
+    stroke-dasharray="6 5" pointer-events="none" />
+}

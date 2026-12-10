@@ -1,0 +1,8 @@
+<!-- Sombra en el piso. -->
+<svg:ellipse [attr.cx]="centroX()" [attr.cy]="yPie - 4" rx="40" ry="8" fill="rgba(0,0,0,.3)" filter="url(#suave)" />
+<svg:image href="img/farol.webp" [attr.x]="x()" [attr.y]="y" [attr.width]="ancho" [attr.height]="alto" />
+<!-- La luz: un halo grande y un brillo dentro del vidrio. Los degradados #luzHalo y #luzVidrio están en la escena. -->
+<svg:g class="luz">
+  <svg:circle [attr.cx]="luzX()" [attr.cy]="luzY" r="300" fill="url(#luzHalo)" />
+  <svg:ellipse [attr.cx]="luzX()" [attr.cy]="luzY + 4" [attr.rx]="vidrioRx" [attr.ry]="vidrioRy" fill="url(#luzVidrio)" />
+</svg:g>

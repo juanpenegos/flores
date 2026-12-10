@@ -1,0 +1,9 @@
+/* punto-color.scss — circulito con un borde interior sutil para que el blanco se vea sobre fondo claro. */
+:host {
+  display: inline-block;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.2);
+}

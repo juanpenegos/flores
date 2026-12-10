@@ -1,0 +1,45 @@
+<!-- Sombra borrosa bajo el carrito (el filtro #suave está definido en la escena). -->
+<svg:ellipse [attr.cx]="x() + ancho / 2" [attr.cy]="ySombra" [attr.rx]="ancho / 2" ry="20" fill="rgba(0,0,0,.25)"
+  filter="url(#suave)" />
+<svg:image href="img/carrito.webp" [attr.x]="x()" [attr.y]="y" [attr.width]="ancho" [attr.height]="alto" />
+
+@for (p of puestos(); track p.numero) {
+  @if (p.ramo; as ramo) {
+    <!-- Un ramo: se puede tocar o enfocar con el teclado para verlo. -->
+    <svg:g class="ramo" [class.llega]="ramo.id === idNuevo()" [attr.data-ramo]="ramo.id" tabindex="0" role="button" [attr.aria-label]="'Ver el ramo ' + ramo.nombre">
+      @if (p.lugar.fila === 3) {
+        <!-- Los ramos del piso llevan su sombrita. -->
+        <svg:ellipse [attr.cx]="p.lugar.centroX" [attr.cy]="p.lugar.base - 2" [attr.rx]="p.lugar.ancho * 0.38" ry="6"
+          fill="rgba(0,0,0,.25)" filter="url(#suave)" />
+      }
+      <!--
+        Un <svg> dentro del <svg>: así el lienzo de 400 × 560 del ramo se encoge
+        al tamaño del puesto. xMidYMax = centrado y apoyado abajo.
+      -->
+      <svg:svg [attr.x]="p.x" [attr.y]="p.lugar.base - p.lugar.alto" [attr.width]="p.lugar.ancho"
+        [attr.height]="p.lugar.alto" viewBox="0 0 400 560" preserveAspectRatio="xMidYMax meet">
+        <svg:g class="levanta" appLienzoRamo [ramo]="ramo" modo="miniatura"></svg:g>
+      </svg:svg>
+      <!-- Rectángulo invisible: hace que todo el puesto responda al clic, no solo las flores. -->
+      <svg:rect [attr.x]="p.x" [attr.y]="p.lugar.base - p.lugar.alto" [attr.width]="p.lugar.ancho"
+        [attr.height]="p.lugar.alto" fill="transparent" />
+      <!-- Etiqueta con el nombre; aparece al pasar el mouse. -->
+      <svg:g class="etiqueta" pointer-events="none">
+        <svg:rect [attr.x]="p.lugar.centroX - 50" [attr.y]="p.lugar.base - p.lugar.alto - 26" width="100" height="22" rx="4"
+          fill="#f4e9d8" stroke="rgba(0,0,0,.15)" />
+        <svg:text [attr.x]="p.lugar.centroX" [attr.y]="p.lugar.base - p.lugar.alto - 10" text-anchor="middle">
+          {{ p.nombreCorto }}
+        </svg:text>
+      </svg:g>
+    </svg:g>
+  } @else {
+    <!-- El siguiente puesto libre: círculo azul con "+". -->
+    <svg:g class="nuevo" data-nuevo="1" role="button" tabindex="0" aria-label="Armar un ramo nuevo">
+      <svg:rect [attr.x]="p.lugar.centroX - 38" [attr.y]="p.lugar.base - 136" width="76" height="132" fill="transparent" />
+      <svg:circle [attr.cx]="p.lugar.centroX" [attr.cy]="p.lugar.base - 72" r="21" fill="#2350a8" stroke="#fff"
+        stroke-width="2.5" />
+      <svg:path [attr.d]="'M' + (p.lugar.centroX - 9) + ' ' + (p.lugar.base - 72) + 'h18M' + p.lugar.centroX + ' ' + (p.lugar.base - 81) + 'v18'"
+        stroke="#fff" stroke-width="3.4" stroke-linecap="round" />
+    </svg:g>
+  }
+}

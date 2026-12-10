@@ -1,0 +1,67 @@
+/*
+ * plantilla-sala.scss
+ * Lugar de cada pieza en la pantalla (copiado de .scene, .top, .stat y .ctrl del prototipo).
+ * "position: fixed" las deja quietas aunque la escena se mueva.
+ * env(safe-area-inset-…) respeta la muesca y la barra de los celulares.
+ */
+
+.zona-escena {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+.zona-encabezado {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  max-width: 620px;
+  padding: clamp(18px, min(4vw, 5vh), 44px) var(--margen-lateral) 0;
+  /* El encabezado no captura clics: se puede arrastrar la escena "a través" de él. */
+  pointer-events: none;
+  transition:
+    opacity 0.5s,
+    transform 0.5s;
+
+  &.oculto {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+}
+
+.zona-menu {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  z-index: 3;
+}
+
+.zona-contador {
+  position: fixed;
+  left: max(14px, env(safe-area-inset-left));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 3;
+  max-width: calc(100vw - 28px);
+}
+
+/* En pantallas angostas la barra de controles ocupa más alto: el contador se sube para no chocar. */
+@media (max-width: 1100px) {
+  .zona-contador {
+    bottom: calc(max(14px, env(safe-area-inset-bottom)) + 76px);
+  }
+}
+
+@media (max-width: 720px) {
+  .zona-contador {
+    bottom: calc(max(14px, env(safe-area-inset-bottom)) + 108px);
+  }
+}
+
+.zona-controles {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 3;
+}

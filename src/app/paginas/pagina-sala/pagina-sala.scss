@@ -1,0 +1,19 @@
+/* pagina-sala.scss — el título de la sala (copiado de h1 y .lead del prototipo). */
+
+/* Título en Gloock, blanco, con sombra cálida para que se lea sobre el amarillo. */
+h1 {
+  margin: 0;
+  /* min(…vw, …vh): en pantallas bajitas el título se achica para no tapar el carrito. */
+  font: 400 clamp(30px, min(5.5vw, 6.5vh), 52px) / 1.05 var(--fuente-titulo);
+  color: #fff;
+  text-shadow:
+    0 2px 10px rgba(90, 55, 0, 0.45),
+    0 1px 2px rgba(90, 55, 0, 0.35);
+  text-wrap: balance;
+}
+
+.entrada {
+  margin: 8px 0 0;
+  color: var(--tinta-suave);
+  max-width: 46ch;
+}

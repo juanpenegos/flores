@@ -1,0 +1,15 @@
+/* aviso.scss — copiado de .toast del prototipo. */
+.aviso {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 60;
+  max-width: 90vw;
+  margin: 0;
+  padding: 12px 18px;
+  border-radius: 12px;
+  background: #1d0f16;
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}

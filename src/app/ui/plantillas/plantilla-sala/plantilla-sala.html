@@ -1,0 +1,10 @@
+<!-- ng-content con select toma el elemento de la página que tenga ese atributo. -->
+<div class="zona-escena"><ng-content select="[escena]" /></div>
+<!-- Lo que vuela encima de la escena (las mariposas). -->
+<ng-content select="[vuelo]" />
+<div class="zona-encabezado" [class.oculto]="acercada()"><ng-content select="[encabezado]" /></div>
+<div class="zona-menu"><ng-content select="[menu]" /></div>
+<div class="zona-contador"><ng-content select="[contador]" /></div>
+<div class="zona-controles"><ng-content select="[controles]" /></div>
+<!-- Todo lo demás (paneles, avisos…) va aquí. -->
+<ng-content />

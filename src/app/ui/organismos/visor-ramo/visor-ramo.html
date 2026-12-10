@@ -1,0 +1,73 @@
+<div class="fondo" role="dialog" aria-modal="true" aria-labelledby="visor-nombre" (click)="alHacerClicFondo($event)">
+  <app-boton #botonCerrar class="cerrar" variante="oscuro" (presionado)="cerrar.emit()">Cerrar</app-boton>
+
+  <div class="hoja">
+    <!-- El ramo grande, en su lienzo de 400 × 560. -->
+    <div class="figura">
+      <svg viewBox="0 0 400 560" role="img" aria-label="El ramo">
+        <g appLienzoRamo [ramo]="ramo()" modo="ver"></g>
+      </svg>
+      <p class="pista">{{ pista() }}</p>
+    </div>
+
+    <!-- La tarjeta. Angular escribe los textos con {{ }}, que nunca interpreta HTML: así nadie puede meter código. -->
+    <article class="tarjeta">
+      @if (recibido()) {
+        <p class="regalo">Te compartieron este ramo</p>
+      }
+      <h2 id="visor-nombre">{{ ramo().nombre }}</h2>
+      @if (ramo().nota) {
+        <p class="nota">{{ ramo().nota }}</p>
+      }
+      <p class="firma">{{ firma() }}</p>
+
+      <h3>Lo que guardan sus flores</h3>
+      <ul class="enlaces">
+        @for (e of enlaces(); track $index) {
+          <li>
+            <app-punto-color [color]="e.color" />
+            <span>{{ e.tipo }}:</span>
+            <a [href]="e.url" target="_blank" rel="noopener noreferrer">{{ e.texto }}</a>
+          </li>
+        } @empty {
+          <li>Ninguna flor tiene enlace.</li>
+        }
+      </ul>
+
+      @if (recibido()) {
+        <div class="acciones">
+          <app-boton variante="azul" [deshabilitado]="guardando()" (presionado)="aceptar.emit()">
+            {{ guardando() ? 'Guardando…' : 'Guardar en mi carrito' }}
+          </app-boton>
+          <app-boton (presionado)="cerrar.emit()">No, gracias</app-boton>
+        </div>
+      } @else {
+        <div class="acciones">
+          <app-boton (presionado)="editar.emit()">Editar ramo</app-boton>
+          <app-boton (presionado)="compartir.emit()">Compartir este ramo</app-boton>
+          <app-boton variante="peligro" (presionado)="confirmando.set(true)">Borrar</app-boton>
+        </div>
+      }
+
+      @if (enlaceLargo()) {
+        <div class="largo" role="alert">
+          Este ramo tiene tantos enlaces que su enlace quedó muy largo y podría no funcionar en algunas
+          aplicaciones. Mejor mándalo como archivo: quien lo reciba lo abre con "Mis ramos → Cargar ramos".
+          <div class="acciones">
+            <app-boton variante="azul" (presionado)="descargarArchivo.emit()">Descargar el ramo como archivo</app-boton>
+          </div>
+        </div>
+      }
+
+      @if (confirmando()) {
+        <div class="confirmar" role="alert">
+          ¿Seguro que quieres quitar este ramo de la estantería?
+          <div class="acciones">
+            <app-boton variante="peligro" (presionado)="borrar.emit()">Sí, borrarlo</app-boton>
+            <app-boton (presionado)="confirmando.set(false)">No</app-boton>
+          </div>
+        </div>
+      }
+    </article>
+  </div>
+</div>

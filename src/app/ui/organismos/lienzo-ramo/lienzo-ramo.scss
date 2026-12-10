@@ -1,0 +1,30 @@
+/*
+ * lienzo-ramo.scss
+ * En el visor, las flores con enlace "laten" (crecen un 5 % y vuelven) para
+ * que se note que se pueden tocar, y crecen un poco más al pasar el mouse.
+ * Se dejó sin regla de "reducir movimiento" a propósito: Alejo quiere ver las animaciones.
+ */
+
+/* transform-box + transform-origin: que crezcan desde su propio centro, no desde la esquina del lienzo. */
+use {
+  transition: transform 0.25s;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+a:hover use,
+a:focus use {
+  transform: scale(1.16);
+}
+
+.late {
+  animation: latido 2.8s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes latido {
+  50% {
+    transform: scale(1.05);
+  }
+}
