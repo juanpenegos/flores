@@ -1,0 +1,3 @@
+@for (e of envolturas; track e.clave) {
+  <app-chip [color]="e.color" [elegido]="e.clave === elegida()" (tocado)="elegir.emit(e.clave)">{{ e.nombre }}</app-chip>
+}

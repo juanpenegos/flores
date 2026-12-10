@@ -1,0 +1,7 @@
+<button
+  type="button"
+  [style.background]="color()"
+  [attr.aria-label]="etiqueta()"
+  [attr.aria-pressed]="elegido()"
+  (click)="tocado.emit()"
+></button>

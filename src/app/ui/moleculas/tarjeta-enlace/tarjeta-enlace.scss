@@ -1,0 +1,44 @@
+/*
+ * tarjeta-enlace.scss — tarjeta con fondo de azulejo oscurecido (copiado de #taller .sel).
+ * Los textos blancos llevan sombra oscura para que se lean sobre el azulejo.
+ */
+:host {
+  display: block;
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 20px;
+  background: linear-gradient(rgba(16, 32, 80, 0.5), rgba(16, 32, 80, 0.5)), url('img/piso.webp') 0 0 / 44.8px 44px;
+  color: #fff;
+  text-shadow:
+    0 1px 4px rgba(10, 20, 60, 0.9),
+    0 0 2px rgba(10, 20, 60, 0.8);
+  box-shadow: 0 10px 30px rgba(60, 35, 0, 0.15);
+}
+
+.cabeza {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.colores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* El botón "Quitar flor" con fondo rosado para que se lea sobre el azulejo. */
+app-boton {
+  background: #fdeeee;
+  border-radius: var(--radio-pildora);
+  text-shadow: none;
+}
+
+.error {
+  min-height: 1em;
+  margin: 4px 0 0;
+  color: #ffd9d6;
+  font-size: 14px;
+}

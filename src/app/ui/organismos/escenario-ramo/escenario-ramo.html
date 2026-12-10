@@ -1,0 +1,11 @@
+<svg
+  #lienzo
+  viewBox="0 0 400 560"
+  aria-label="Vista del ramo"
+  (pointerdown)="alPresionar($event)"
+  (pointermove)="alMover($event)"
+  (pointerup)="alSoltar()"
+  (pointercancel)="alSoltar()"
+>
+  <g appLienzoRamo [ramo]="ramo()" modo="editar" [seleccionada]="seleccionada()" [posicionTemporal]="temporal()"></g>
+</svg>

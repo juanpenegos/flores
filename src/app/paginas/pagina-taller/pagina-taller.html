@@ -1,0 +1,64 @@
+@let ramo = editor.ramo();
+
+<app-plantilla-taller>
+  <app-barra-taller
+    barra
+    [titulo]="editor.editando() ? 'Editar el ramo' : 'Armar un ramo'"
+    [cantidad]="editor.cantidad()"
+    [puedeDeshacer]="editor.puedeDeshacer()"
+    [guardando]="guardando()"
+    (deshacer)="editor.deshacer()"
+    (reacomodar)="editor.reacomodar()"
+    (vaciar)="editor.vaciar()"
+    (cancelar)="salir()"
+    (guardar)="guardar()"
+  />
+
+  <app-paleta-flores
+    paleta
+    [colores]="editor.coloresElegidos()"
+    (agregar)="agregarFlor($event)"
+    (elegirColor)="editor.elegirColorPaleta($event.tipo, $event.color)"
+  />
+
+  <div escenario>
+    <app-escenario-ramo
+      [ramo]="ramo"
+      [seleccionada]="editor.seleccionada()"
+      (seleccionar)="seleccionar($event)"
+      (mover)="editor.moverFlor($event.indice, $event.x, $event.y)"
+    />
+    <p class="consejo">Toca una flor del ramo para ponerle su enlace. Arrástrala para moverla.</p>
+
+    @if (editor.florSeleccionada(); as flor) {
+      <!--
+        El @for con una sola vuelta es un truco: como "track" cambia al elegir
+        otra flor, Angular crea la tarjeta de nuevo y los campos quedan limpios.
+      -->
+      @for (i of [editor.seleccionada()]; track i) {
+        <app-tarjeta-enlace
+          [flor]="flor"
+          [error]="errorEnlace()"
+          (cambiarColor)="editor.cambiarColorSeleccionada($event)"
+          (quitar)="editor.quitarSeleccionada()"
+          (ponerEnlace)="ponerEnlace($event)"
+          (ponerQueEs)="editor.ponerQueEs($event)"
+        />
+      }
+    }
+  </div>
+
+  <app-panel-opciones
+    opciones
+    [envoltura]="ramo.envoltura"
+    [cinta]="ramo.cinta"
+    [nombre]="ramo.nombre"
+    [nota]="ramo.nota"
+    [autor]="ramo.autor"
+    (elegirEnvoltura)="editor.elegirEnvoltura($event)"
+    (elegirCinta)="editor.elegirCinta($event)"
+    (cambiarTexto)="editor.cambiarTexto($event.campo, $event.valor)"
+  />
+
+  <app-aviso [mensaje]="aviso()" />
+</app-plantilla-taller>

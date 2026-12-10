@@ -1,0 +1,14 @@
+<!-- Poner el <input> dentro del <label> los une: tocar la etiqueta enfoca el campo. -->
+<label>
+  {{ etiqueta() }}
+  <input
+    [type]="tipo()"
+    [value]="valor()"
+    [placeholder]="ejemplo()"
+    [attr.maxlength]="maximo()"
+    [attr.inputmode]="tipo() === 'url' ? 'url' : null"
+    autocomplete="off"
+    (input)="cambio.emit(texto($event))"
+    (change)="confirmado.emit(texto($event))"
+  />
+</label>

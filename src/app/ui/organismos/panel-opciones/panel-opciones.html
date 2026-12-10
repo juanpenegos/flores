@@ -1,0 +1,27 @@
+<h3>Envoltura</h3>
+<app-selector-envoltura [elegida]="envoltura()" (elegir)="elegirEnvoltura.emit($event)" />
+
+<h3>Cinta</h3>
+<app-selector-cinta [elegida]="cinta()" (elegir)="elegirCinta.emit($event)" />
+
+<h3>Tarjeta</h3>
+<app-campo-texto
+  etiqueta="Nombre del ramo"
+  ejemplo="Ramo de diciembre"
+  [maximo]="limites.nombre"
+  [valor]="nombre()"
+  (cambio)="cambiarTexto.emit({ campo: 'nombre', valor: $event })"
+/>
+<app-area-texto
+  etiqueta="Notita"
+  ejemplo="Escribe algo para este ramo…"
+  [maximo]="limites.nota"
+  [valor]="nota()"
+  (cambio)="cambiarTexto.emit({ campo: 'nota', valor: $event })"
+/>
+<app-campo-texto
+  etiqueta="Hecho por"
+  [maximo]="limites.autor"
+  [valor]="autor()"
+  (cambio)="cambiarTexto.emit({ campo: 'autor', valor: $event })"
+/>

@@ -1,0 +1,7 @@
+/* selector-envoltura.scss — los chips uno al lado del otro, bajando de línea si no caben. */
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}

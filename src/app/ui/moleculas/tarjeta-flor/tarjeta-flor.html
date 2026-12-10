@@ -1,0 +1,16 @@
+<button type="button" class="agregar" [attr.aria-label]="'Añadir ' + tipo().nombre.toLowerCase()" (click)="agregar.emit()">
+  <app-imagen-flor [referencia]="'#f-' + tipo().clave + '-' + colorElegido()" [alargada]="color().conTallo" />
+</button>
+<span class="nombre">{{ tipo().nombre }}</span>
+@if (tipo().colores.length > 1) {
+  <div class="colores">
+    @for (c of tipo().colores; track $index) {
+      <app-boton-color
+        [color]="c.hex"
+        [etiqueta]="tipo().nombre + ' ' + c.nombre"
+        [elegido]="$index === colorElegido()"
+        (tocado)="elegirColor.emit($index)"
+      />
+    }
+  </div>
+}

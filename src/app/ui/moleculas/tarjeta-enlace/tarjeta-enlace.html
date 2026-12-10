@@ -1,0 +1,29 @@
+<div class="cabeza">
+  <strong>{{ titulo() }}</strong>
+  @if (tipo().colores.length > 1) {
+    <div class="colores">
+      @for (c of tipo().colores; track $index) {
+        <app-boton-color [color]="c.hex" [etiqueta]="c.nombre" [elegido]="$index === flor().c" (tocado)="cambiarColor.emit($index)" />
+      }
+    </div>
+  }
+  <app-boton variante="peligro" (presionado)="quitar.emit()">Quitar flor</app-boton>
+</div>
+
+<app-campo-texto
+  etiqueta="Enlace de esta flor (canción, video, foto, lo que sea)"
+  tipo="url"
+  ejemplo="https://…"
+  [valor]="flor().u ?? ''"
+  (confirmado)="ponerEnlace.emit($event)"
+/>
+<!-- aria-live: el lector de pantalla lee el error apenas aparece. -->
+<p class="error" aria-live="polite">{{ error() }}</p>
+
+<app-campo-texto
+  etiqueta="Qué es (opcional)"
+  ejemplo="Nuestra canción"
+  [maximo]="maximoQueEs"
+  [valor]="flor().ti ?? ''"
+  (cambio)="ponerQueEs.emit($event)"
+/>

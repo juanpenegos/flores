@@ -1,0 +1,31 @@
+/* paleta-flores.scss — dos columnas de tarjetas; en pantallas angostas, una fila que se desliza de lado. */
+h3 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.ayuda {
+  margin: -4px 0 10px;
+  font-size: 14px;
+  color: var(--tinta-suave);
+}
+
+.lista {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 1020px) {
+  .lista {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory; /* al soltar, se acomoda en una tarjeta */
+    padding-bottom: 8px;
+  }
+
+  app-tarjeta-flor {
+    flex: 0 0 136px;
+    scroll-snap-align: start;
+  }
+}

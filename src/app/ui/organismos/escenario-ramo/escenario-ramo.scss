@@ -1,0 +1,19 @@
+/* escenario-ramo.scss — el ramo sin fondo, directo sobre la pared. */
+:host {
+  display: block;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  /* Alto de la pantalla menos la barra, el consejo y los márgenes (entre 300 y 680 px). */
+  height: clamp(300px, calc(100svh - 200px), 680px);
+  touch-action: none; /* el dedo arrastra flores, no desplaza la página */
+  cursor: grab;
+}
+
+@media (max-width: 1020px) {
+  svg {
+    height: min(60vh, 540px);
+  }
+}

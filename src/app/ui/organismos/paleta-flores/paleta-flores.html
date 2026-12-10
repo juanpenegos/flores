@@ -1,0 +1,12 @@
+<h3>Flores</h3>
+<p class="ayuda">Elige el color con los puntos y toca la flor para ponerla en el ramo. Hasta 100.</p>
+<div class="lista">
+  @for (t of tipos; track t.clave) {
+    <app-tarjeta-flor
+      [tipo]="t"
+      [colorElegido]="colores()[t.clave] ?? 0"
+      (agregar)="agregar.emit(t.clave)"
+      (elegirColor)="elegirColor.emit({ tipo: t.clave, color: $event })"
+    />
+  }
+</div>

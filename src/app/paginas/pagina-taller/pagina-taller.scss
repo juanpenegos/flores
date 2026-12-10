@@ -1,0 +1,12 @@
+/* pagina-taller.scss — el consejo debajo del ramo, en una píldora translúcida (copiado de #taller .tip). */
+.consejo {
+  width: max-content;
+  max-width: 100%;
+  margin: 12px auto 0;
+  padding: 8px 14px;
+  border-radius: var(--radio-pildora);
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--tinta);
+  font-size: 14px;
+  text-align: center;
+}

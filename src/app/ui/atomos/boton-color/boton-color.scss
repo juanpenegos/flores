@@ -1,0 +1,19 @@
+/* boton-color.scss — copiado de .sw del prototipo. */
+:host {
+  display: inline-flex;
+}
+
+button {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #c9a9a5;
+
+  &[aria-pressed='true'] {
+    box-shadow:
+      0 0 0 2.5px #fff,
+      0 0 0 4.5px var(--azul);
+  }
+}

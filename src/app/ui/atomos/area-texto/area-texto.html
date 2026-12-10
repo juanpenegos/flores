@@ -1,0 +1,9 @@
+<label>
+  {{ etiqueta() }}
+  <textarea
+    [value]="valor()"
+    [placeholder]="ejemplo()"
+    [attr.maxlength]="maximo()"
+    (input)="cambio.emit(texto($event))"
+  ></textarea>
+</label>

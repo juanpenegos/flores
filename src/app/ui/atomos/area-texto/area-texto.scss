@@ -1,0 +1,31 @@
+/* area-texto.scss — la notita se escribe con letra a mano sobre papel de cuaderno. */
+:host {
+  display: block;
+}
+
+label {
+  display: block;
+  margin: 12px 0;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 120px;
+  margin-top: 5px;
+  padding: 10px 12px;
+  resize: vertical; /* solo se puede estirar hacia abajo */
+  font: 500 22px / 1.3 var(--fuente-mano);
+  color: var(--tinta);
+  border: 0;
+  border-radius: 10px;
+  background: var(--fondo-cuaderno);
+  box-shadow: inset 0 0 0 1.5px #e4e4e4;
+
+  &:focus {
+    outline: 0;
+    box-shadow: inset 0 0 0 2px var(--azul);
+  }
+}

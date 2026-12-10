@@ -1,0 +1,13 @@
+<h2 id="titulo-taller">{{ titulo() }}</h2>
+<span class="cuenta">{{ cantidad() }} / {{ maximo }} flores</span>
+<app-boton compacto variante="cuaderno" [deshabilitado]="!puedeDeshacer()" (presionado)="deshacer.emit()">Deshacer</app-boton>
+<app-boton compacto variante="cuaderno" [deshabilitado]="!cantidad()" (presionado)="reacomodar.emit()">Reacomodar</app-boton>
+<app-boton compacto variante="cuaderno" [deshabilitado]="!cantidad()" (presionado)="alVaciar()">
+  {{ confirmandoVaciar() ? '¿Seguro? Toca otra vez' : 'Vaciar' }}
+</app-boton>
+<app-boton compacto variante="cuaderno" (presionado)="pedirCancelar()">
+  {{ confirmandoCancelar() ? '¿Salir sin guardar?' : 'Cancelar' }}
+</app-boton>
+<app-boton compacto variante="azul" [deshabilitado]="!cantidad() || guardando()" (presionado)="guardar.emit()">
+  {{ guardando() ? 'Guardando…' : 'Guardar en la estantería' }}
+</app-boton>

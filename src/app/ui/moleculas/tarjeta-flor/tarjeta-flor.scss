@@ -1,0 +1,40 @@
+/* tarjeta-flor.scss — tarjeta con fondo de azulejo claro (copiado de #taller .fcard). */
+:host {
+  display: block;
+  padding: 6px 6px 10px;
+  border-radius: 14px;
+  text-align: center;
+  background: linear-gradient(rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.18)), url('img/piso.webp') 0 0 / 44.8px 44px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+}
+
+.agregar {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.25);
+  }
+}
+
+.nombre {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 2px 10px;
+  border-radius: var(--radio-pildora);
+  background: rgba(255, 255, 255, 0.9);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.colores {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 6px;
+}

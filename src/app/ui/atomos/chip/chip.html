@@ -1,0 +1,5 @@
+<!-- aria-pressed le dice al lector de pantalla si este chip está elegido. -->
+<button type="button" [attr.aria-pressed]="elegido()" (click)="tocado.emit()">
+  <i [style.background]="color()"></i>
+  <ng-content />
+</button>

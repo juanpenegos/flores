@@ -1,0 +1,7 @@
+/* selector-cinta.scss — igual que el selector de envoltura. */
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}

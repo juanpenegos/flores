@@ -1,0 +1,41 @@
+/*
+ * chip.scss — chip con fondo de azulejo (copiado de #taller .chip del prototipo).
+ * El azulejo lleva una capa azul oscura encima para que el texto blanco se lea bien.
+ */
+button {
+  min-height: 42px;
+  padding: 6px 14px;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  border: 1.5px solid transparent;
+  border-radius: var(--radio-pildora);
+  background: linear-gradient(rgba(16, 32, 80, 0.55), rgba(16, 32, 80, 0.55)), url('img/piso.webp') 0 0 / 30px 29.5px;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(10, 20, 60, 0.9);
+  font-weight: 600;
+  font-size: 14px;
+  box-shadow: 0 1px 4px rgba(60, 35, 0, 0.1);
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+
+  &:hover {
+    border-color: #fff;
+  }
+
+  &[aria-pressed='true'] {
+    background: var(--azul);
+    border-color: var(--azul);
+    box-shadow:
+      0 0 0 2.5px #fff,
+      0 2px 8px rgba(0, 0, 0, 0.3);
+  }
+}
+
+i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #fff;
+}

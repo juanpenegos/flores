@@ -1,0 +1,11 @@
+/* imagen-flor.scss — la flor llena el ancho y lleva una sombrita para despegarse del azulejo. */
+:host {
+  display: block;
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: 96px;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.3));
+}
