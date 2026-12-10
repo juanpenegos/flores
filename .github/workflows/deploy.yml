@@ -1,0 +1,60 @@
+# deploy.yml
+# ----------
+# Publica la página en GitHub Pages cada vez que Alejo hace push a "main".
+# Son dos trabajos:
+#   1. compilar: instala las dependencias y compila Angular para /flores/.
+#   2. publicar: sube lo compilado a GitHub Pages.
+# También se puede correr a mano desde la pestaña "Actions" (workflow_dispatch).
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Permisos mínimos: leer el código y publicar en Pages (id-token lo pide deploy-pages).
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Si llegan dos push seguidos, se cancela la publicación vieja y queda la última.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Bajar el código
+        uses: actions/checkout@v4
+
+      - name: Instalar Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Instalar dependencias (exactas, según package-lock.json)
+        run: npm ci
+
+      - name: Compilar para GitHub Pages
+        # base-href /flores/ porque la página vive en https://<usuario>.github.io/flores/
+        run: npx ng build --configuration production --base-href /flores/
+
+      - name: Empacar lo compilado
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/lirios-y-flores/browser
+
+  publicar:
+    needs: compilar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacion.outputs.page_url }}
+    steps:
+      - name: Publicar en GitHub Pages
+        id: publicacion
+        uses: actions/deploy-pages@v4
